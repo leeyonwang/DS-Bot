@@ -1647,7 +1647,7 @@ export function TriggerCell({ node, sessionId, openFile, useRoster, useSessions,
       // A non-waking profile notice still appears as a chat event.
       if (source.role === 'update') return h(ProfileUpdateCell, { node })
       if (source.role === 'note' || source.role === 'cancelled' || source.silent === true) return null
-      if (source.role === 'event') return h(EventMessageRow, { source, content: data.content, time: data.time, actions })
+      if (source.role === 'event') return source.deferred === true ? null : h(EventMessageRow, { source, content: data.content, time: data.time, actions })
       if (source.role === 'post') {
         // A post logged into a running round already shows there, not again as a trigger.
         if (source.logged !== undefined) return null

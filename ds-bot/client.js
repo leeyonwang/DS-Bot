@@ -83569,7 +83569,7 @@ function TriggerCell({ node, sessionId, openFile, useRoster, useSessions, useTur
       if (source.role === "secret" || deferred) return null;
       if (source.role === "update") return (0, import_react67.createElement)(ProfileUpdateCell, { node });
       if (source.role === "note" || source.role === "cancelled" || source.silent === true) return null;
-      if (source.role === "event") return (0, import_react67.createElement)(EventMessageRow, { source, content: data.content, time: data.time, actions });
+      if (source.role === "event") return source.deferred === true ? null : (0, import_react67.createElement)(EventMessageRow, { source, content: data.content, time: data.time, actions });
       if (source.role === "post") {
         if (source.logged !== void 0) return null;
         if (source.failed !== void 0 || source.resumed === true || source.stopped === true || source.done === true || source.resumedPause === true) return null;

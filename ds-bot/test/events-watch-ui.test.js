@@ -1683,13 +1683,19 @@ test('TriggerCell and ChatRows enforce deferred:true hiding and render structure
 
   // Deferred and silent (mode:'context') event triggers (both bot role:'event' and kind:'event') must stay hidden.
   const defBot = renderTrigger({ kind: 'bot', role: 'event', deferred: true, sourceKind: 'github', title: 'Deferred bot event' })
+  assert.equal(defBot?.props?.['data-bt-empty'], true, 'deferred bot role:event must return empty cell in TriggerCell')
   assert.equal(findAll(defBot, n => n.props?.['data-event-msg'] !== undefined).length, 0, 'deferred bot role:event must be hidden in TriggerCell')
   const defKind = renderTrigger({ kind: 'event', deferred: true, sourceKind: 'session', title: 'Deferred event' })
+  assert.equal(defKind?.props?.['data-bt-empty'], true, 'deferred kind:event must return empty cell in TriggerCell')
   assert.equal(findAll(defKind, n => n.props?.['data-event-msg'] !== undefined).length, 0, 'deferred kind:event must be hidden in TriggerCell')
   const silentBot = renderTrigger({ kind: 'bot', role: 'event', silent: true, sourceKind: 'room', title: 'Silent context bot event' })
   assert.equal(findAll(silentBot, n => n.props?.['data-event-msg'] !== undefined).length, 0, 'silent bot role:event must be hidden in TriggerCell')
   const silentKind = renderTrigger({ kind: 'event', silent: true, sourceKind: 'folder', title: 'Silent context kind event' })
   assert.equal(findAll(silentKind, n => n.props?.['data-event-msg'] !== undefined).length, 0, 'silent kind:event must be hidden in TriggerCell')
+  // Non-waking profile update notices stay unaffected in TriggerCell.
+  const profileUpdate = renderTrigger({ kind: 'bot', role: 'update', silent: true }, [{ type: 'text', text: 'Profile changed' }])
+  assert.equal(profileUpdate?.props?.['data-bt-empty'], undefined, 'role:update profile notice must remain rendered in TriggerCell')
+  assert.match(textOf(profileUpdate), /Profile updated/)
 
   // Live structured envelope from PR #3705 (no source.title; protocol brackets + Title:/Summary: in content) parses cleanly without showing raw headers.
   const liveTree = renderTrigger(
